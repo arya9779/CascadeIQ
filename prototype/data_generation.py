@@ -72,8 +72,18 @@ def generate_synthetic_data():
     print(f"Generated {len(df)} project records.")
     return df
 
+import os
+
 if __name__ == "__main__":
     dataset = generate_synthetic_data()
+
+    # --- Build path relative to the script's location for robustness ---
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    output_path = os.path.join(script_dir, FILE_PATH)
+
+    # Create directory if it doesn't exist
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+
     # Save to CSV
-    dataset.to_csv(f"prototype/{FILE_PATH}", index=False)
-    print(f"Data successfully saved to {FILE_PATH}")
+    dataset.to_csv(output_path, index=False)
+    print(f"Data successfully saved to {output_path}")
