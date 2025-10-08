@@ -1,0 +1,160 @@
+/* --- Global Styles --- */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f4f7f9;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
+
+/* --- App Container --- */
+.App {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Header --- */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 20px;
+}
+
+.header h1 {
+  color: #1a237e; /* Dark blue */
+  margin: 0;
+}
+
+.header p {
+  color: #555;
+  font-size: 1.1rem;
+}
+
+/* --- Main Content Layout --- */
+.main-content {
+  display: flex;
+  gap: 30px;
+}
+
+/* --- Input Form Section --- */
+.form-section {
+  flex: 1;
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.form-section h2 {
+  margin-top: 0;
+  color: #3f51b5; /* Indigo */
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.predict-button {
+  grid-column: 1 / -1; /* Span full width */
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  background-color: #4caf50; /* Green */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+}
+
+.predict-button:hover {
+  background-color: #45a049;
+}
+
+.predict-button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+/* --- Results and Chart Section --- */
+.output-section {
+  flex: 1.5; /* Give more space to the output */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.results-display {
+  padding: 20px;
+  background-color: #e8f5e9; /* Light green */
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.results-display h2 {
+  margin-top: 0;
+  color: #2e7d32; /* Darker green */
+}
+
+.prediction {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+
+.prediction-item {
+  font-size: 1.2rem;
+}
+
+.prediction-item span {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: #1b5e20;
+}
+
+.chart-container {
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+/* --- Error Message --- */
+.error-message {
+  color: #d32f2f; /* Red */
+  text-align: center;
+  margin-top: 15px;
+  font-weight: bold;
+}
