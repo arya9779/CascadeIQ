@@ -1,0 +1,277 @@
+/* --- CascadeIQ v2: Apple-Style UI --- */
+/* --- Sober, Modern Color Palette --- */
+:root {
+  --background-color: #f5f5f7;
+  --card-background: #ffffff;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --accent-blue: #007aff;
+  --border-color: #d2d2d7;
+  --shadow-color: rgba(0, 0, 0, 0.05);
+  --success-color: #34c759;
+  --warning-color: #ff9500;
+  --error-color: #ff3b30;
+}
+
+/* --- Global Styles --- */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+}
+
+.App {
+  max-width: 1400px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* --- Header --- */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+/* --- Main Layout --- */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 30px;
+}
+
+/* --- Card Style --- */
+.card {
+  background: var(--card-background);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  border: 1px solid var(--border-color);
+}
+
+.card h2 {
+  font-size: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 15px;
+}
+
+/* --- Input & Controls Column --- */
+.controls-column {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* --- Form Grid --- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: #fcfcfd;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
+}
+
+/* --- Buttons --- */
+.button {
+  display: inline-block;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  background-color: var(--accent-blue);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background-color: #006ae0;
+}
+
+.button:disabled {
+  background-color: #a0a0a5;
+  cursor: not-allowed;
+}
+
+.button.primary {
+  grid-column: 1 / -1;
+  font-size: 1.1rem;
+}
+
+/* --- Results & Visualization Column --- */
+.results-column {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.prediction-display {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  text-align: center;
+}
+
+.prediction-item {
+  padding: 15px;
+  border-radius: 8px;
+  background-color: var(--background-color);
+}
+
+.prediction-item h3 {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.prediction-item .value {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.prediction-item .confidence {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* --- Alerts --- */
+.alert {
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-weight: 500;
+}
+.alert.cost_risk { background-color: rgba(255, 59, 48, 0.1); color: var(--error-color); }
+.alert.delay_risk { background-color: rgba(255, 149, 0, 0.1); color: var(--warning-color); }
+.alert.none { display: none; }
+
+/* --- Gantt Chart Placeholder --- */
+.gantt-chart-placeholder {
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: var(--background-color);
+  border-radius: 8px;
+  text-align: center;
+}
+.gantt-bar {
+  height: 25px;
+  background-color: var(--accent-blue);
+  border-radius: 4px;
+  margin-top: 10px;
+  text-align: left;
+  line-height: 25px;
+  color: white;
+  padding-left: 10px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+/* --- Tabs for Controls --- */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+.tab {
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+.tab.active {
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--accent-blue);
+}
+
+/* --- Batch Upload --- */
+.upload-area {
+  padding: 30px;
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.upload-area:hover {
+  background-color: rgba(0, 122, 255, 0.05);
+  border-color: var(--accent-blue);
+}
+.upload-area p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* --- Scenario Sim --- */
+.scenario-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.scenario-item label {
+  flex-basis: 40%;
+}
+.scenario-item input {
+  flex-basis: 55%;
+}
+.scenario-results {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+.change-indicator {
+  font-size: 0.9rem;
+  margin-left: 8px;
+}
+.change-indicator.positive { color: var(--error-color); }
+.change-indicator.negative { color: var(--success-color); }

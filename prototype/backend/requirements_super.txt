@@ -1,0 +1,18 @@
+# Core ML & Data
+pandas
+numpy
+scikit-learn
+joblib
+
+# Deep Learning
+torch
+
+# API & Server
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Advanced ML & Explainability
+xgboost
+shap
+matplotlib
